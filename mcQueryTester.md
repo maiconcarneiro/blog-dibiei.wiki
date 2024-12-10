@@ -3,12 +3,12 @@
 ### What is that ?
 The mcQueryTester is an Free SQL Stress Test tool that can run the same SQL statement how many times you want using concurrent/parallel connections in Oracle Database.
 
-This is an Java application and can be used in MacOS, Linux and Windows systems. No separte JDBC driver is required.
+This is an Java application and can be used in MacOS, Linux and Windows systems. No JDBC driver is required as it already included in the package.
 
 The tool is intended to be used by Database Administrators via command line. You just need  to have a Java installed in your machine or database server, no additional installation or configuration is required.
 
 ## A) Get started
-#### 1) Download the tool from dibiei.blog repository:
+#### 1) Download the tool from Dibiei blog repository:
 ``` shell
 mkdir ~/mcQueryTester
 cd  ~/mcQueryTester
@@ -201,19 +201,7 @@ Also the sessions that execute the SQL query is identified with the "Session Act
 ### Example
 The output should contains the Session Action ID like this:
 ``` 
-==========================================================================================
-Configuration file..........: teste.cfg
-# of connections............: 10
-# of execs per connection...: 30
-# of Total executions.......: 300
-SQL Query Script File ......: sql/insertMyTable.sql
-SQL Query Binds File .......: sql/insertMyTable.bind
-Session Compute Metrics.....: yes
-Session Metrics Filter......:  name like 'cell physical IO%'
-Session Parameters File.....:
-Session Translation Profile.:
 Session Action ID...........: 731e96a012c456023e76229132b424c0
-==========================================================================================
 ```
 
 So you can use this information to query GV$SESSION and GV$SQL views:
