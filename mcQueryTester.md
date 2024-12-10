@@ -21,7 +21,8 @@ wget "https://github.com/maiconcarneiro/blog-dibiei/blob/main/mcQueryTester.jar"
 SELECT SYSDATE FROM DUAL;
 ```
 
-#### 3) Create a configuration file, example:
+#### 3) Create a configuration file
+###### Example using the helper command line:
 ``` shell
  java -jar mcQueryTester --create_sample_config
 ```
@@ -41,7 +42,7 @@ java -jar mcQueryTester.jar --config=sample_config.cfg
 ```
 
 ## B) SQL with Bind Variables
-To work with BIND variables, you need a aditional file with the bind values.
+To work with BIND variables, you need to create an additional file with the bind values using positional format.
 
 #### 1) Create a script file with the SQL using Bind variables.
 ###### Example: sql/insertMyTable.sql
@@ -145,6 +146,44 @@ session.metrics_filter="name = 'cell physical IO bytes eligible for smart IOs'"
 
 Aditionally, you can combine multiple filter using AND / OR expressions.
 
+Example output when metrics is enabled:
+```
+
+                          Computed Session Metrics (V$MYSTAT)
+------------------------------------------------------------------------------------------
+          Value Diff : Metric Name
+------------------------------------------------------------------------------------------
+                  69 : CPU used by this session
+                  69 : CPU used when call started
+                  77 : DB time
+              10,902 : Requests to/from client
+              10,702 : SQL*Net roundtrips to/from client
+             135,414 : bytes received via SQL*Net from client
+           1,139,520 : bytes sent via SQL*Net to client
+              10,100 : calls to get snapshot scn: kcmgss
+                 200 : calls to kcmgcs
+                   1 : concurrency wait time
+             995,904 : cumulative DB time in requests
+                   1 : cursor authentications
+              10,100 : execute count
+                   8 : global enqueue gets sync
+                   8 : global enqueue releases
+              10,892 : non-idle wait count
+                   4 : non-idle wait time
+                 200 : opened cursors cumulative
+                 100 : opened cursors current
+                 200 : parse count (total)
+                 100 : process last non-idle time
+                 100 : session cursor cache count
+             131,072 : session pga memory max
+             327,440 : session uga memory
+             258,072 : session uga memory max
+                 100 : sorts (memory)
+               6,404 : sorts (rows)
+              10,802 : user calls
+                 233 : workarea executions - optimal
+------------------------------------------------------------------------------------------
+```
 
 ## F) Enabling Oracle SQL Translation Framework
 You can enable the SQL Translation feature in the mcQueryTester sessions by specifying an profile name in --translationProfileName.
@@ -203,4 +242,4 @@ Current version has the following restrictions:
 - Only one SQL script file can be used at same time
 - Only one SQL statement is supported per SQL script file, do not try to put multiple statements separated by ';'
 
-NOTE: Review all parameters if you get 'Missing IN or OUT parameter at index' error.
+NOTE: Review all bind variables if you get 'Missing IN or OUT parameter at index' error message.
