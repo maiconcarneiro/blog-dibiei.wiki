@@ -180,21 +180,27 @@ Session Action ID...........: 731e96a012c456023e76229132b424c0
 So you can use this information to query GV$SESSION and GV$SQL views:
 ##### Find my SQL_ID by using the ACTION:
 ``` sql
-SELECT SQL_ID, PLAN_HASH_VALUE FROM GV$SQL WHERE ACTION='731e96a012c456023e76229132b424c0';
+SELECT SQL_ID, PLAN_HASH_VALUE 
+FROM GV$SQL 
+WHERE ACTION='731e96a012c456023e76229132b424c0';
 ```
 ##### Find my sessions by using the ACTION:
 ``` sql
-SELECT INST_ID, SID, PREV_SQL_ID, STATUS, EVENT FROM GV$SESSION WHERE ACTION='731e96a012c456023e76229132b424c0';
+SELECT INST_ID, SID, PREV_SQL_ID, STATUS, EVENT 
+FROM GV$SESSION 
+WHERE ACTION='731e96a012c456023e76229132b424c0';
 ```
 ##### Find my sessions by using the MODULE:
 ``` sql
-SELECT INST_ID, SID, PREV_SQL_ID, STATUS, EVENT FROM GV$SESSION WHERE MODULE='mcQueryTester';
+SELECT INST_ID, SID, PREV_SQL_ID, STATUS, EVENT 
+FROM GV$SESSION 
+WHERE MODULE='mcQueryTester';
 ```
 
 ## Restrictions
-Current version has the following restritions:
-- In this current version, Named Bind Variables is not supported.
+Current version has the following restrictions:
+- Named Bind Variables is not supported (but you can use positional variables)
 - Only one SQL script file can be used at same time
-- Only one SQL statement is supported per SQL script file, don`t try to put multiples statements separated by ';'
+- Only one SQL statement is supported per SQL script file, do not try to put multiple statements separated by ';'
 
 NOTE: Review all parameters if you get 'Missing IN or OUT parameter at index' error.
