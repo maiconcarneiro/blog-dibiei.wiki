@@ -66,10 +66,8 @@ INSERT INTO usr_test.my_table (
 :8='Value8'
 :9='Value9'
 ```
-##### NOTE 1: In this current version, Named Bind Variables is not supported.
-##### NOTE 2: Review all parameters if you get 'Missing IN or OUT parameter at index' error.
 
-#### 3) Create a configuration file where sql.binds property references the bind variables file:
+#### 3) Update the configuration file with sql.binds property
 ###### Example: inserts.cfg
 ``` shell
 db.url=cluster01-scan.dibiei.com:1521/racdb_short.dibiei.com
@@ -102,7 +100,7 @@ In both examples, the SQL should get a total of 32.000 executions (32 connection
 
 
 ## D) Session Control
-You can use a file with 'ALTER SESSION' statements to be executed before start the test.
+You can use a file with custom 'ALTER SESSION' statements.
 
 #### 1) Create a .sql file with your own ALTER SESSION:
 ###### Example: my_alter_sessions1.sql
@@ -113,7 +111,7 @@ alter session set optimizer_index_caching=100;
 alter session set optimizer_index_cost_adj=5;
 ```
 
-#### 2) Then use the session.session_parameters property referecing this .sql file:
+#### 2) Then update the configuration file with this property:
 ``` conf
 session.parameters_file=my_alter_sessions1.sql
 ```
@@ -121,10 +119,10 @@ session.parameters_file=my_alter_sessions1.sql
 ## E) Session Metrics
 The tool can capture the BEGIN and END values from V$MYSTAT and compute the DELTA values automatically. 
 
-For concurrent sessions, the values will be summarized from all sessions and presented as an unique aggregated value.
+For concurrent sessions, the values will be summarized from all sessions and presented as an global aggregated value.
 
 #### 1) Enable or disable the metrics capture:
-You can specify yes/true to enable this feature, or no/false to disable it.
+You can specify yes or true value to enable this feature. To disable it, you can use no or false value.
 ``` conf
 session.compute_metrics=yes
 ```
@@ -145,7 +143,7 @@ session.metrics_filter="name like 'cell%'"
 session.metrics_filter="name = 'cell physical IO bytes eligible for smart IOs'"
 ```
 
-Aditionally, you can combine multiples filter using AND / OR expressions.
+Aditionally, you can combine multiple filter using AND / OR expressions.
 
 
 ## F) Enabling Oracle SQL Translation Framework
