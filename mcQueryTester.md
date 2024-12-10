@@ -5,6 +5,8 @@ The mcQueryTester is an Free SQL Stress Test tool that can run the same SQL stat
 
 This is an Java application and can be used in MacOS, Linux and Windows systems. No separte JDBC driver is required.
 
+The tool is intended to be used by Database Administrators via command line. You just need  to have a Java installed in your machine or database server, no additional installation or configuration is required.
+
 ## A) Get started
 #### 1) Download the tool from dibiei.blog repository:
 ``` shell
@@ -24,7 +26,7 @@ SELECT SYSDATE FROM DUAL;
  java -jar mcQueryTester --create_sample_config
 ```
 
-#### 4) Modify the configuration file with your environment information
+#### 4) Update the configuration file
 ###### Example of sample_config.cfg with minimal required parameters:
 ``` conf
 db.url=cluster01-scan.dibiei.com:1521/racdb_short.dibiei.com
@@ -32,7 +34,7 @@ db.user=usr_test
 sql.query=my_select.sql
 ```
 
-#### 5) Execute the mcQueryTester using configuration file
+#### 5) Execute the mcQueryTester
 ###### Example using sample_config.cfg:
 ``` bash
 java -jar mcQueryTester.jar --config=sample_config.cfg
@@ -41,7 +43,7 @@ java -jar mcQueryTester.jar --config=sample_config.cfg
 ## B) SQL with Bind Variables
 To work with BIND variables, you need a aditional file with the bind values.
 
-#### 1) Create a script file with SQL Text and Bind Names to be executed
+#### 1) Create a script file with the SQL using Bind variables.
 ###### Example: sql/insertMyTable.sql
 ``` sql
 INSERT INTO usr_test.my_table (
@@ -50,7 +52,7 @@ INSERT INTO usr_test.my_table (
     usr_test.my_table_seq.NEXTVAL, :1, :2, :3, :4, :5, :6, :7, :8, :9, RPAD('X', 4000, 'X')
 ```
 
-#### 2) Create a file with bind mapping (:position=value)
+#### 2) Create a second file with bind mapping using :POSITION=VALUE format.
 ##### The variables must be listed in the same order as they appear in SQL_TEXT
 ###### Example: sql/insertMyTable.bind
 ``` sql
@@ -153,3 +155,48 @@ You can enable the SQL Translation feature in the mcQueryTester sessions by spec
 ``` shell
 java -jar mcQueryTester.jar --config=example.cfg --translationProfileName=USR_TEST.MY_PROFILE1
 ```
+
+## G) Finding sessions of mcQueryTester in the target Database
+All sessios opened in the Database is identified with MODULE='mcQueryTester' 
+
+Also the sessions that execute the SQL query is identified with the "Session Action ID" value in ACTION column of GV$SESSION view.
+
+### Example
+The output should contains the Session Action ID like this:
+``` 
+==========================================================================================
+Configuration file..........: teste.cfg
+# of connections............: 10
+# of execs per connection...: 30
+# of Total executions.......: 300
+SQL Query Script File ......: sql/insertMyTable.sql
+SQL Query Binds File .......: sql/insertMyTable.bind
+Session Compute Metrics.....: yes
+Session Metrics Filter......:  name like 'cell physical IO%'
+Session Parameters File.....:
+Session Translation Profile.:
+Session Action ID...........: 731e96a012c456023e76229132b424c0
+==========================================================================================
+```
+
+So you can use this information to query GV$SESSION and GV$SQL views:
+##### Find my SQL_ID by using the ACTION:
+``` sql
+SELECT SQL_ID, PLAN_HASH_VALUE FROM GV$SQL WHERE ACTION='731e96a012c456023e76229132b424c0';
+```
+##### Find my sessions by using the ACTION:
+``` sql
+SELECT INST_ID, SID, PREV_SQL_ID, STATUS, EVENT FROM GV$SESSION WHERE ACTION='731e96a012c456023e76229132b424c0';
+```
+##### Find my sessions by using the MODULE:
+``` sql
+SELECT INST_ID, SID, PREV_SQL_ID, STATUS, EVENT FROM GV$SESSION WHERE MODULE='mcQueryTester';
+```
+
+## Restrictions
+Current version has the following restritions:
+- In this current version, Named Bind Variables is not supported.
+- Only one SQL script file can be used at same time
+- Only one SQL statement is supported per SQL script file, don`t try to put multiples statements separated by ';'
+
+NOTE: Review all parameters if you get 'Missing IN or OUT parameter at index' error.
